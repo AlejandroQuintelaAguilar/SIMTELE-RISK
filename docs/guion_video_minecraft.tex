@@ -30,13 +30,13 @@
 \end{tcolorbox}
 }
 
-\newcommand{\ale}[1]{\noindent\textcolor{c1}{\textbf{Alejandro (Jefe de Operaciones):}} \textit{``#1''}\par\medskip}
-\newcommand{\dayana}[1]{\noindent\textcolor{c2}{\textbf{Dayana (Supervisora de Mantenimiento):}} \textit{``#1''}\par\medskip}
-\newcommand{\caleb}[1]{\noindent\textcolor{c3}{\textbf{Caleb (Especialista en Clima):}} \textit{``#1''}\par\medskip}
-\newcommand{\aaron}[1]{\noindent\textcolor{c4}{\textbf{Aaron (Técnico de Sensores):}} \textit{``#1''}\par\medskip}
+\newcommand{\ale}[1]{\noindent\textcolor{c1}{\textbf{Alejandro (Ing. de Operaciones):}} \textit{``#1''}\par\medskip}
+\newcommand{\dayana}[1]{\noindent\textcolor{c2}{\textbf{Dayana (Ing. de Mantenimiento y Sistemas):}} \textit{``#1''}\par\medskip}
+\newcommand{\caleb}[1]{\noindent\textcolor{c3}{\textbf{Caleb (Analista de Seguridad Climática):}} \textit{``#1''}\par\medskip}
+\newcommand{\aaron}[1]{\noindent\textcolor{c4}{\textbf{Aaron (Analista de Telemetría y Sensores):}} \textit{``#1''}\par\medskip}
 
 \title{\textbf{Guion de Video en Minecraft + Chroma Key (Máx. 3 Minutos)} \\
-\large Escenificación Creativa de Oficina del Teleférico — SIMTELE-RISK}
+\large Reunión Técnica de Planificación, Mantenimiento y Auditoría — SIMTELE-RISK}
 \author{Alejandro Quintela Aguilar · Dayana Karen Rodriguez Chalco \\
 Caleb Mendoza Calderon · Aaron Osvaldo Calzada Nina}
 \date{Diciembre 2026}
@@ -46,41 +46,41 @@ Caleb Mendoza Calderon · Aaron Osvaldo Calzada Nina}
 
 \section*{Montaje Técnico en Minecraft y Chroma Verde}
 \begin{itemize}[noitemsep]
-    \item \textbf{Set en Minecraft:} Construir una sala de control/estación elevada con vista a una línea de cables y una cabina colgante. En la pared central, armar un ``monitor gigante'' plano con \textbf{Hormigón Verde Lima (\texttt{lime\_concrete})} o \textbf{Lana Verde Lima} sin antorchas encima (usar poción de \textit{Visión Nocturna} en el camarógrafo para que el verde sea uniforme y recorte perfecto en OBS/editor).
-    \item \textbf{Props útiles:} Skins con casco/chaleco de trabajo; \textit{Libro y pluma} (bitácora), \textit{Palanca/Botón} (freno de emergencia), \textit{Brújula/Reloj} (clima y tiempos) y \textit{Polvo de Redstone} (sensores).
-    \item \textbf{Software en el Chroma:} Grabar aparte (o en ventana de OBS) la web \url{https://simtele-risk-peach.vercel.app/} y superponerla sobre la pared verde lime con filtro \textit{Chroma Key} o \textit{Recorte por color}.
+    \item \textbf{Enfoque realista:} El equipo representa una \textbf{oficina técnica de planificación y análisis} (previa al turno o de auditoría), ya que en un teleférico real las detenciones en vivo las ejecutan los sistemas automáticos (PLC/SCADA), mientras que las simulaciones numéricas se usan para estudiar escenarios, planificar mantenimiento y auditar registros.
+    \item \textbf{Set en Minecraft:} Sala técnica elevada con vista a un cable y cabina colgante. En la pared central, un ``monitor gigante'' plano de \textbf{Hormigón Verde Lima (\texttt{lime\_concrete})} sin antorchas ni sombras encima (usar \textit{Visión Nocturna} en el camarógrafo para recorte Chroma limpio).
+    \item \textbf{Props:} \textit{Libro y pluma} (bitácora de planificación), \textit{Palanca} (maqueta de freno), \textit{Brújula/Reloj} (pronóstico de viento) y \textit{Polvo de Redstone} (telemetría).
 \end{itemize}
 
-\section{0:00 -- 0:25 | Escena 1: Apertura en la Estación e Inicio del Software}
-\escenamc{Plano general de la estación de teleférico en Minecraft con una cabina pasando por el cable. La cámara entra a la sala de control donde Alejandro está frente al monitor verde gigante (Chroma) y Dayana, Caleb y Aaron se acercan haciendo gestos de saludo (agacharse con \texttt{Shift} o mover la cabeza).}{En la pantalla verde aparece la vista \textbf{Inicio} de SIMTELE-RISK con \texttt{BD: postgresql} y las 4 tarjetas de módulos.}
+\section{0:00 -- 0:25 | Escena 1: Reunión Técnica Previa al Turno}
+\escenamc{Plano exterior de la estación de teleférico en Minecraft con una cabina pasando por el cable. La cámara entra a la oficina técnica donde Alejandro, Dayana, Caleb y Aaron se reúnen frente al monitor verde gigante (Chroma) con sus libros de notas.}{Vista \textbf{Inicio} de \url{https://simtele-risk-peach.vercel.app/} mostrando \texttt{BD: postgresql} y las 4 tarjetas.}
 
-\ale{¡Buenos días equipo! Bienvenidos a la sala de control. Hoy revisaremos el comportamiento de nuestra línea usando SIMTELE-RISK, un simulador académico con datos sintéticos inspirado en Mi Teleférico que corre sobre PostgreSQL y aplica métodos numéricos para respaldar cada decisión.}
+\ale{¡Buenos días equipo! Antes de iniciar la jornada, hagamos nuestra evaluación técnica en SIMTELE-RISK. Como saben, no controla equipos reales en vivo, sino que es nuestro entorno educativo de simulación con datos sintéticos y PostgreSQL para validar márgenes de seguridad y mantenimiento usando métodos numéricos.}
 
-\section{0:25 -- 1:00 | Escena 2: Alerta de Frenado (Módulo 1)}
-\escenamc{Se enciende una lámpara de Redstone de alerta en la pared; Alejandro mira una palanca de freno y apunta hacia la pantalla Chroma.}{Clic en \textbf{Abrir Módulo} de \texttt{MOD1\_DETENCION}. Elegir \textbf{ESTRÉS} (\texttt{v0=8.5}, \texttt{h=0.4}) y pulsar \textbf{Ejecutar y Guardar Simulación}. Abrir \textbf{Ver (5)} en \textbf{Romberg}.}
+\section{0:25 -- 1:00 | Escena 2: Evaluación de Distancia de Frenado (Módulo 1)}
+\escenamc{Alejandro señala una maqueta de freno/palanca junto a la ventana y luego apunta al monitor Chroma.}{Clic en \textbf{Abrir Módulo} en \texttt{MOD1\_DETENCION}. Elegir \textbf{ESTRÉS} (\texttt{v0=8.5}, \texttt{h=0.4}) y pulsar \textbf{Ejecutar y Guardar Simulación}. Abrir \textbf{Ver (5)} en \textbf{Romberg}.}
 
-\ale{Tenemos alerta de cabina entrando rápido en pendiente a 8.5 metros por segundo. Si activamos el freno de emergencia, necesitamos saber exactamente cuánto tarda y cuántos metros recorre. Con Runge-Kutta 4 mantenemos gran precisión aun con pasos grandes, con Romberg refinamos el Trapecio hasta obtener 41.94 metros exactos, y con Newton-Raphson ubicamos la parada en 10.22 segundos.}
+\ale{Para el horario de máxima demanda simulamos un escenario exigente a 8.5 metros por segundo. Necesitamos confirmar si la zona de frenado en estación es suficiente. Con Runge-Kutta 4 mantenemos gran precisión aun con pasos grandes, con Romberg refinamos Trapecio hasta obtener 41.94 metros exactos, y con Newton-Raphson calculamos 10.22 segundos hasta detenerse.}
 
-\section{1:00 -- 1:35 | Escena 3: Mantenimiento del Cable (Módulo 2)}
-\escenamc{Dayana sostiene un \textit{Libro y pluma} en mano frente al monitor Chroma, revisa la estructura del cable y asiente mirando al panel.}{Ir a \textbf{Mód. 2: Deterioro}. Mostrar \textbf{NORMAL} ($t^*=21.25$ meses) y luego ejecutar \textbf{MAL CONDICIONADO}.}
+\section{1:00 -- 1:35 | Escena 3: Planificación de Mantenimiento (Módulo 2)}
+\escenamc{Dayana abre su \textit{Libro y pluma} frente al monitor Chroma para anotar la programación de inspecciones.}{Ir a \textbf{Mód. 2: Deterioro}. Ejecutar \textbf{NORMAL} ($t^*=21.25$ meses) y luego \textbf{MAL CONDICIONADO}.}
 
-\dayana{Antes de autorizar el turno, reviso el desgaste acumulado. Con los métodos de LU y Gradiente Conjugado calibramos el sistema y estimamos el mantenimiento en 21.25 meses. Pero en el escenario mal condicionado, Jacobi deja de converger y cualquier pequeño error de medición se amplifica millones de veces; eso nos avisa cuándo pedir mejores lecturas.}
+\dayana{Ahora reviso las proyecciones de desgaste para agendar mantenimiento preventivo. Con LU y Gradiente Conjugado calibramos el modelo y proyectamos llegar al umbral de inspección en 21.25 meses. Pero al probar el escenario mal condicionado, Jacobi no converge y el error de medición se amplifica millones de veces: eso nos indica cuándo debemos exigir mediciones de campo más precisas antes de planificar.}
 
-\section{1:35 -- 2:05 | Escena 4: Ráfagas de Viento (Módulo 3)}
-\escenamc{Caleb se acerca a la ventana de cristal de la estación mirando cómo oscila la cabina en el cable (puede usar efecto de viento o mover la cámara suavemente) y vuelve al monitor Chroma.}{Ir a \textbf{Mód. 3: Viento}, elegir \textbf{MAL CONDICIONADO} y pulsar \textbf{Ejecutar y Guardar Simulación}. Señalar la \textit{Advertencia} en Runge-Kutta 2 frente a Runge-Kutta 4 estable.}
+\section{1:35 -- 2:05 | Escena 4: Estudio de Pronóstico de Viento (Módulo 3)}
+\escenamc{Caleb revisa un mapa/brújula junto a la ventana mirando la cabina en el cable y señala el gráfico en la pantalla Chroma.}{Ir a \textbf{Mód. 3: Viento}, elegir \textbf{MAL CONDICIONADO} y pulsar \textbf{Ejecutar y Guardar Simulación}. Señalar \textit{Advertencia} en RK2 frente a RK4 estable.}
 
-\caleb{Reportan ráfagas fuertes en el tramo alto. Al simular la oscilación y sumar la energía con Trapecio, Simpson y Romberg, vemos en pantalla que en un sistema rígido con paso grande, Runge-Kutta 2 se vuelve inestable y explota, mientras Runge-Kutta 4 se mantiene firme en 0.05 metros. Así distinguimos un fallo del método numérico de un peligro físico real.}
+\caleb{Ante el pronóstico de ráfagas fuertes para esta tarde, simulamos el balanceo y la energía acumulada con Trapecio, Simpson y Romberg. Aquí vemos algo clave para no tomar decisiones equivocadas: en un sistema muy rígido con paso grande, Runge-Kutta 2 explota por inestabilidad del cálculo, mientras Runge-Kutta 4 se mantiene estable en 0.05 metros. Así sabemos qué límite numérico cuidar.}
 
-\section{2:05 -- 2:35 | Escena 5: Pérdida de Señal en Sensores (Módulo 4)}
-\escenamc{Aaron rompe simbólicamente un repetidor de Redstone (simulando pérdida de señal de un sensor) y señala el gráfico en la pantalla Chroma.}{Ir a \textbf{Mód. 4: Sensores}, ejecutar \textbf{MAL CONDICIONADO} y señalar cómo Lagrange/Newton oscilan en los bordes mientras Splines Cúbicos siguen la curva.}
+\section{2:05 -- 2:35 | Escena 5: Auditoría de Datos Perdidos de Sensores (Módulo 4)}
+\escenamc{Aaron sostiene polvo de Redstone simulando registros de telemetría del día anterior y señala las curvas en el monitor Chroma.}{Ir a \textbf{Mód. 4: Sensores}, ejecutar \textbf{MAL CONDICIONADO} y señalar cómo Lagrange/Newton oscilan en los bordes mientras Splines Cúbicos siguen la curva real.}
 
-\aaron{Acabamos de perder datos en dos sensores del tramo. Si rellenamos los huecos con polinomios globales de Lagrange o Newton, aparecen picos falsos gigantes en los extremos. Por suerte, los Splines Cúbicos Naturales reconstruyen suavemente la señal perdida y evitan falsas alarmas.}
+\aaron{Revisando el registro de ayer, detectamos pérdida de paquetes en dos sensores. Al intentar reconstruir los huecos con polinomios globales de Lagrange o Newton, aparecen picos falsos enormes en los bordes. Usando Splines Cúbicos Naturales reconstruimos la señal suavemente y verificamos los cruces de umbral sin generar falsas alarmas.}
 
-\section{2:35 -- 2:55 | Escena 6: Auditoría en PostgreSQL y Cierre}
-\escenamc{Los cuatro avatares se colocan frente a la pantalla Chroma haciendo gesto de victoria/saludo (saltar y agacharse con \texttt{Shift}) mientras la cámara hace un paneo hacia la cabina saliendo de la estación.}{Mostrar rápido \textbf{Comparación 4$\times$3} y luego en \textbf{Historial} pulsar \textbf{Relanzar} para mostrar la etiqueta verde \textit{Coincidencia exacta ($\Delta_{\max}=0.00\mathrm{e}+0$)}.}
+\section{2:35 -- 2:55 | Escena 6: Registro en Bitácora PostgreSQL y Cierre}
+\escenamc{Los cuatro avatares asienten y celebran (saltar / agacharse con \texttt{Shift}) frente al monitor Chroma mientras la cámara muestra la cabina saliendo suavemente de la estación.}{Mostrar rápido \textbf{Comparación 4$\times$3} y en \textbf{Historial} pulsar \textbf{Relanzar} para mostrar \textit{Coincidencia exacta ($\Delta_{\max}=0.00\mathrm{e}+0$)}.}
 
-\dayana{Cerramos la bitácora revisando Comparación 4 por 3 y el Historial en PostgreSQL: al relanzar la simulación verificamos coincidencia exacta.}
+\dayana{Dejamos todo auditado en PostgreSQL revisando Comparación 4 por 3 y el Historial: al relanzar la simulación verificamos que los resultados se repiten exactamente iguales.}
 
-\ale{Con SIMTELE-RISK demostramos cómo los métodos numéricos y el control de errores mantienen segura nuestra simulación de operaciones. ¡Muchas gracias!}
+\ale{Listo equipo, simulación validada. Con SIMTELE-RISK respaldamos la planificación técnica con métodos numéricos confiables. ¡Gracias!}
 
 \end{document}
