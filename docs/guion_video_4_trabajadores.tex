@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+
+\geometry{margin=2.0cm}
+
+\definecolor{fisicabg}{RGB}{255,248,235}
+\definecolor{fisicaborder}{RGB}{190,120,20}
+\definecolor{pantallabg}{RGB}{238,246,255}
+\definecolor{pantallaborder}{RGB}{20,95,175}
+
+\definecolor{c1}{RGB}{15,85,150}
+\definecolor{c2}{RGB}{130,45,120}
+\definecolor{c3}{RGB}{20,120,80}
+\definecolor{c4}{RGB}{165,60,30}
+
+\newcommand{\escena}[2]{%
+\begin{tcolorbox}[colback=fisicabg,colframe=fisicaborder,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\small\textbf{ACCIÓN EN OFICINA (Fuera de pantalla):} #1
+\end{tcolorbox}
+\begin{tcolorbox}[colback=pantallabg,colframe=pantallaborder,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\small\textbf{ACCIÓN EN SOFTWARE (En pantalla):} #2
+\end{tcolorbox}
+}
+
+\newcommand{\ale}[1]{\noindent\textcolor{c1}{\textbf{Alejandro (Jefe de Operaciones):}} \textit{``#1''}\par\medskip}
+\newcommand{\dayana}[1]{\noindent\textcolor{c2}{\textbf{Dayana (Supervisora de Mantenimiento y Sistemas):}} \textit{``#1''}\par\medskip}
+\newcommand{\caleb}[1]{\noindent\textcolor{c3}{\textbf{Caleb (Especialista en Clima y Monitoreo):}} \textit{``#1''}\par\medskip}
+\newcommand{\aaron}[1]{\noindent\textcolor{c4}{\textbf{Aaron (Técnico de Telemetría y Sensores):}} \textit{``#1''}\par\medskip}
+
+\title{\textbf{Guion de Video Demostrativo (Máx. 3 Minutos)} \\
+\large Escenificación en Oficina de Operaciones — SIMTELE-RISK}
+\author{Alejandro Quintela Aguilar · Dayana Karen Rodriguez Chalco \\
+Caleb Mendoza Calderon · Aaron Osvaldo Calzada Nina}
+\date{Diciembre 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Ambientación y Preparación (Antes de Grabar)}
+\begin{itemize}[noitemsep]
+    \item \textbf{Escenario físico:} Una mesa de oficina o sala de monitoreo con 2 a 4 laptops, una libreta de turno/reporte y opcionalmente un celular o radio simulando comunicación de estación.
+    \item \textbf{Software listo:} Abrir \url{https://simtele-risk-peach.vercel.app/} en la laptop principal conectada a grabación de pantalla (confirmando \texttt{BD: postgresql}).
+    \item \textbf{Nota académica obligatoria:} Aclarar al inicio o cierre que es un \textit{simulador educativo con datos sintéticos}, sin conexión a equipos reales de Mi Teleférico.
+\end{itemize}
+
+\section{0:00 -- 0:25 | Escena 1: Inicio de Turno en Oficina}
+\escena{Alejandro está sentado frente a la laptop principal revisando una libreta de turno. Dayana, Caleb y Aaron se acercan a la mesa con sus laptops/carpetas como en una reunión breve de coordinación.}{Mostrar la vista \textbf{Inicio} en \url{https://simtele-risk-peach.vercel.app/}, señalando el encabezado \texttt{BD: postgresql} y las 4 tarjetas principales.}
+
+\ale{Buenos días equipo. Antes de abrir turno en nuestra simulación de operaciones, revisemos los cuatro escenarios de riesgo del día en SIMTELE-RISK. Recuerden que es un entorno académico de simulación con datos sintéticos que usa métodos numéricos y base de datos PostgreSQL para validar decisiones antes de actuar.}
+
+\section{0:25 -- 1:00 | Escena 2: Alerta de Frenado en Hora Pico (Módulo 1)}
+\escena{Suena un aviso simulado en el celular/radio de Alejandro; él lo mira preocupado y señala la pantalla a sus compañeros.}{Hacer clic en \textbf{Abrir Módulo} en \texttt{MOD1\_DETENCION}. Elegir \textbf{ESTRÉS}, señalar \texttt{v0=8.5} y \texttt{h=0.4}, y pulsar \textbf{Ejecutar y Guardar Simulación}. Abrir el detalle \textbf{Ver (5)} de \textbf{Romberg}.}
+
+\ale{Simulemos una llegada con carga máxima en pendiente: si activamos el freno de emergencia a 8.5 metros por segundo, necesito saber con exactitud cuántos segundos y metros tardará en frenar. Usando Runge-Kutta 4 mantenemos alta precisión incluso con pasos grandes, y con Romberg refinamos el cálculo del Trapecio hasta obtener la distancia exacta: 41.94 metros en 10.22 segundos. Con esto verificamos el margen de seguridad en estación.}
+
+\section{1:00 -- 1:35 | Escena 3: Revisión de Desgaste y Sensibilidad (Módulo 2)}
+\escena{Dayana toma el control del mouse (o se inclina con su libreta de mantenimiento) para revisar el calendario de inspección.}{Cambiar a \textbf{Mód. 2: Deterioro}. Ejecutar primero \textbf{NORMAL} (señalando $t^*=21.25$ meses) y luego cambiar a \textbf{MAL CONDICIONADO} y pulsar \textbf{Ejecutar y Guardar Simulación}.}
+
+\dayana{Ahora reviso el desgaste acumulado de los tramos para programar el mantenimiento. En condiciones normales, métodos como LU y Gradiente Conjugado calibran el sistema y nos indican que llegaremos al umbral de inspección en 21.25 meses. Pero ojo en el escenario mal condicionado: Jacobi no converge y, aunque LU dé respuesta, el sistema es tan sensible que cualquier error mínimo de medición se amplifica millones de veces. Eso nos advierte que debemos mejorar la inspección antes de decidir.}
+
+\section{1:35 -- 2:05 | Escena 4: Reporte de Ráfagas de Viento (Módulo 3)}
+\escena{Caleb mira por la ventana (o revisa un reporte de clima en su laptop) y señala el monitor principal.}{Ir a \textbf{Mód. 3: Viento}, seleccionar \textbf{MAL CONDICIONADO} y pulsar \textbf{Ejecutar y Guardar Simulación}. Señalar en la tabla que Runge-Kutta 2 muestra \textit{Advertencia} mientras Runge-Kutta 4 marca \textit{Convergió}.}
+
+\caleb{Llegó un reporte de ráfagas fuertes sobre el tramo alto. Al simular el balanceo de la cabina y la energía acumulada con Trapecio, Simpson y Romberg, notamos algo clave: en un sistema muy rígido con paso grande, Runge-Kutta 2 se descontrola y da valores irreales, mientras que Runge-Kutta 4 se mantiene estable en 0.05 metros. Así confirmamos que era un fallo del método numérico y no un peligro físico real de la cabina.}
+
+\section{2:05 -- 2:35 | Escena 5: Falla de Paquetes en Sensores (Módulo 4)}
+\escena{Aaron apunta con el dedo a la pantalla simulando que acaba de detectar pérdida de señal en un sensor de línea.}{Ir a \textbf{Mód. 4: Sensores}, seleccionar \textbf{MAL CONDICIONADO} y pulsar \textbf{Ejecutar y Guardar Simulación}. Señalar en el gráfico superior cómo Lagrange/Newton oscilan en los bordes y el Spline sigue la curva real.}
+
+\aaron{Acabamos de perder datos de telemetría en dos puntos del tramo. Si intento reconstruir la señal faltante con polinomios globales de Lagrange o Newton, el gráfico genera picos falsos gigantes en los extremos. En cambio, al usar Splines Cúbicos Naturales reconstruimos los datos perdidos de forma suave y precisa, evitando disparar falsas alarmas al operador.}
+
+\section{2:35 -- 2:55 | Escena 6: Auditoría, Comparación y Cierre de Turno}
+\escena{Los cuatro miran juntos la pantalla principal; Dayana anota el ID de verificación en la libreta y todos asienten cerrando la reunión de turno.}{Entrar rápidamente a \textbf{Comparación 4$\times$3} para mostrar el resumen global, y luego a \textbf{Historial}: pulsar \textbf{Relanzar} en la última corrida para mostrar la etiqueta verde \textit{Coincidencia exacta ($\Delta_{\max}=0.00\text{e}+0$)}.}
+
+\dayana{Para cerrar la bitácora del turno, revisamos el panel de Comparación 4 por 3 y entramos al Historial en PostgreSQL. Al pulsar Relanzar, comprobamos que la simulación se repite de forma idéntica y queda auditada.}
+
+\ale{Excelente trabajo, equipo. Con SIMTELE-RISK comprobamos cómo los métodos numéricos y el control transversal de errores respaldan cada decisión técnica. ¡Gracias!}
+
+\end{document}
