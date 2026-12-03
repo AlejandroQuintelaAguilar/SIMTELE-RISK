@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+
+\geometry{margin=2.0cm}
+
+\definecolor{veobg}{RGB}{236,250,236}
+\definecolor{veoborder}{RGB}{34,139,34}
+\definecolor{fullbg}{RGB}{238,246,255}
+\definecolor{fullborder}{RGB}{20,95,175}
+
+\definecolor{c1}{RGB}{15,85,150}
+\definecolor{c2}{RGB}{130,45,120}
+\definecolor{c3}{RGB}{20,120,80}
+\definecolor{c4}{RGB}{165,60,30}
+
+\newcommand{\corte}[2]{%
+\begin{tcolorbox}[colback=veobg,colframe=veoborder,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\small\textbf{OFICINA IA (Clip Veo + Chroma):} #1
+\end{tcolorbox}
+\begin{tcolorbox}[colback=fullbg,colframe=fullborder,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\small\textbf{PANTALLA COMPLETA REAL (SIMTELE-RISK):} #2
+\end{tcolorbox}
+}
+
+\newcommand{\ale}[1]{\noindent\textcolor{c1}{\textbf{Alejandro (Audio):}} \textit{``#1''}\par\medskip}
+\newcommand{\dayana}[1]{\noindent\textcolor{c2}{\textbf{Dayana (Audio):}} \textit{``#1''}\par\medskip}
+\newcommand{\caleb}[1]{\noindent\textcolor{c3}{\textbf{Caleb (Audio):}} \textit{``#1''}\par\medskip}
+\newcommand{\aaron}[1]{\noindent\textcolor{c4}{\textbf{Aaron (Audio):}} \textit{``#1''}\par\medskip}
+
+\title{\textbf{Guion de Edición y Locución (2 min 50 s)} \\
+\large 6 Clips Gemini Veo (10 s) + Chroma Key + Pantalla Completa SIMTELE-RISK}
+\author{Alejandro Quintela Aguilar · Dayana Karen Rodriguez Chalco \\
+Caleb Mendoza Calderon · Aaron Osvaldo Calzada Nina}
+\date{Diciembre 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Regla de Edición (CapCut / Premiere / DaVinci)}
+\begin{itemize}[noitemsep]
+    \item Silenciar (\textit{Mute}) el audio nativo de los 6 clips de Gemini Veo y usar únicamente los audios grabados por los 4 integrantes (+ música corporativa muy baja al $-25\text{ dB}$).
+    \item En los clips 2, 3, 4 y 5, cortar el clip de 10 s por la mitad: \textbf{5 s al inicio} (oficina + Chroma) $\rightarrow$ \textbf{Zoom a pantalla completa real (20--25 s)} $\rightarrow$ \textbf{5 s al cierre} (vuelve a oficina).
+\end{itemize}
+
+\section{0:00 -- 0:20 | Escena 1: Apertura e Inicio (20 s)}
+\corte{Clip 1 completo (0:00--0:10): Estación de teleférico andina y oficina con los 4 ingenieros frente al monitor Chroma mostrando la pantalla \textbf{Inicio}.}{0:10--0:20 (10 s): Pantalla completa de \url{https://simtele-risk-peach.vercel.app/} recorriendo las 4 tarjetas y señalando \texttt{BD: postgresql}.}
+
+\ale{Buenos días equipo. Antes de iniciar el turno, revisemos nuestra evaluación técnica en SIMTELE-RISK. Este es un simulador educativo con datos sintéticos inspirado en Mi Teleférico, desplegado en la web con PostgreSQL, que utiliza métodos numéricos y teoría de errores transversal para validar escenarios de riesgo.}
+
+\section{0:20 -- 0:55 | Escena 2: Módulo 1 — Detención de Emergencia (35 s)}
+\corte{Clip 2 parte A (0:20--0:25, 5 s): Alejandro en oficina señalando el monitor Chroma. Al final: Clip 2 parte B (0:50--0:55, 5 s) asintiendo tras ver los resultados.}{0:25--0:50 (25 s): Zoom a pantalla completa en \textbf{Mód. 1: Detención}. Seleccionar \textbf{ESTRÉS} (\texttt{v0=8.5}, \texttt{h=0.4}), pulsar \textbf{Ejecutar y Guardar Simulación}, mostrar los 2 gráficos y abrir \textbf{Ver (5)} en \textbf{Romberg}.}
+
+\ale{Empecemos con el Módulo 1: detención de emergencia. Simulamos una cabina entrando rápido en pendiente a 8.5 metros por segundo con paso de tiempo grueso. Usamos Runge-Kutta 2 y 4 para proyectar la velocidad y la posición: aquí vemos que Runge-Kutta 4 conserva una precisión excelente donde el de segundo orden ya acumula error. Para medir la distancia total de frenado aplicamos Trapecio, Simpson 1/3 y Romberg; Romberg refina automáticamente el Trapecio paso a paso y obtiene 41.94 metros casi exactos, mientras Newton-Raphson, Bisección y Secante confirman el frenado completo en 10.22 segundos.}
+
+\section{0:55 -- 1:30 | Escena 3: Módulo 2 — Deterioro y Mantenimiento (35 s)}
+\corte{Clip 3 parte A (0:55--1:00, 5 s): Dayana en escritorio con libreta frente al monitor Chroma. Al final: Clip 3 parte B (1:25--1:30, 5 s) tomando nota de la alerta.}{1:00--1:25 (25 s): Pantalla completa en \textbf{Mód. 2: Deterioro}. Ejecutar \textbf{NORMAL} (señalar $21.25$ meses) y luego \textbf{MAL CONDICIONADO} (señalar tarjeta \texttt{kappa\_2}, \texttt{amplification\_factor} y las 2 conclusiones).}
+
+\dayana{Ahora paso al Módulo 2 para planificar el mantenimiento preventivo. Primero calibramos el desgaste resolviendo sistemas de ecuaciones con Jacobi, Gauss-Seidel, LU y Gradiente Conjugado, y con búsqueda de raíces estimamos que llegaremos al umbral de inspección en 21.25 meses. Pero al probar el escenario mal condicionado, Jacobi no converge y, aunque LU entrega respuesta, el sistema es tan sensible que cualquier error mínimo en las mediciones se multiplica millones de veces. Por eso la plataforma separa siempre la conclusión numérica de la conclusión técnica del teleférico.}
+
+\section{1:30 -- 2:00 | Escena 4: Módulo 3 — Oscilaciones por Viento (30 s)}
+\corte{Clip 4 parte A (1:30--1:35, 5 s): Caleb mirando el viento por el ventanal y señalando el monitor Chroma. Al final: Clip 4 parte B (1:55--2:00, 5 s) confirmando la estabilidad.}{1:35--1:55 (20 s): Pantalla completa en \textbf{Mód. 3: Viento}. Elegir \textbf{MAL CONDICIONADO}, pulsar \textbf{Ejecutar y Guardar Simulación}, señalar \textit{Advertencia} en Runge-Kutta 2 frente a Runge-Kutta 4 estable y mostrar los 2 gráficos.}
+
+\caleb{Ante el pronóstico de ráfagas fuertes para esta tarde, analizamos el Módulo 3. Simulamos el balanceo de la cabina con Runge-Kutta y sumamos la energía acumulada con Trapecio, Simpson y Romberg. En el escenario mal condicionado con cable muy rígido y paso grande, Runge-Kutta 2 se vuelve inestable y arroja valores imposibles, mientras Runge-Kutta 4 se mantiene firme en 0.05 metros. Así comprobamos que el problema era del paso numérico y no un peligro físico real.}
+
+\section{2:00 -- 2:30 | Escena 5: Módulo 4 — Reconstrucción de Sensores (30 s)}
+\corte{Clip 5 parte A (2:00--2:05, 5 s): Aaron en teclado frente al monitor Chroma. Al final: Clip 5 parte B (2:25--2:30, 5 s) validando la gráfica reconstruida.}{2:05--2:25 (20 s): Pantalla completa en \textbf{Mód. 4: Sensores}. Elegir \textbf{MAL CONDICIONADO}, pulsar \textbf{Ejecutar y Guardar Simulación} y señalar el gráfico comparativo donde Splines Cúbicos siguen la curva real.}
+
+\aaron{Revisando la telemetría de ayer, detectamos pérdida de señal en dos sensores. En el Módulo 4 comparamos Lagrange, Newton y Splines Cúbicos para reconstruir los datos ocultos y detectar cruces de alerta. Como ven en el gráfico, los polinomios globales de Lagrange y Newton generan oscilaciones gigantes en los extremos, mientras que los Splines Cúbicos Naturales reconstruyen suavemente los puntos faltantes y evitan falsas alarmas.}
+
+\section{2:30 -- 2:50 | Escena 6: Comparación 4$\times$3, Historial y Cierre (20 s)}
+\corte{Clip 6 completo (2:40--2:50, 10 s): Los 4 ingenieros juntos asintiendo frente al monitor Chroma mientras pasa el teleférico al atardecer.}{2:30--2:40 (10 s): Pantalla completa abriendo \textbf{Comparación 4$\times$3} (3 s) y luego \textbf{Historial} pulsando \textbf{Relanzar} para mostrar la etiqueta verde \textit{Coincidencia exacta ($\Delta_{\max}=0.00\mathrm{e}+0$)} (7 s).}
+
+\dayana{Para cerrar la auditoría, revisamos la matriz de Comparación 4 por 3 y el Historial en PostgreSQL: al relanzar la simulación confirmamos coincidencia exacta.}
+
+\ale{Con SIMTELE-RISK demostramos cómo los métodos numéricos y el control transversal de errores convierten datos sintéticos en decisiones técnicas confiables. ¡Muchas gracias!}
+
+\end{document}
